@@ -1,0 +1,14 @@
+.terraform/
+*.tfstate*
+*.tfvars*
+*.tfplan
+*.zip
+build/
+.env*
+__pycache__/
+*.pyc
+.venv/
+.private/
+*.log
+crash.*
+*.pdf

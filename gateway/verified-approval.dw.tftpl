@@ -1,0 +1,14 @@
+permit(
+  principal == AgentCore::IamEntity::"${principal}",
+  action == AgentCore::Action::"Claims___issue_payout",
+  resource == AgentCore::Gateway::"${gateway}"
+)
+when temporal {
+  formerly within 1h AgentCore::Action::"Claims___record_approval"::response{
+    eventResource: resource,
+    input.claim_id: context.input.claim_id,
+    input.amount_cents: context.input.amount_cents,
+    output.approved: true
+  }
+}
+when { context.input.amount_cents > 250000 };
